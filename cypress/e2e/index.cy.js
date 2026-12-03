@@ -130,4 +130,73 @@ describe('Desafio: Fluxo básico de testes', () => {
     cy.contains('tbody tr','Novo Nome').should('not.exist')
   })
 
+  it.only('Widgets', () => {
+
+    cy.viewport(1920, 1080)
+
+    cy.visit('https://demoqa.com/')
+
+    // Acessando a página de Widgets
+    cy.contains('div[class="card-body"]','Widgets').click()
+    cy.get('a[href="/progress-bar"]').should('be.visible').click()
+    cy.url().should('include','/progress-bar')
+    cy.get('div[id="progressBarContainer"]').should('be.visible')
+    // ---
+
+    // Aguarda atingir 25%
+    cy.get('#startStopButton').click()
+    cy.get('#progressBar .progress-bar').should('have.attr', 'aria-valuenow', '25')
+
+    // Parando o progresso da barra em 25%
+    cy.get('#startStopButton').click()
+    cy.get('#progressBar .progress-bar').should('have.attr', 'aria-valuenow', '25')
+
+    // Clicando no botão para encher o restante da barra até 100%
+    cy.get('#startStopButton').click()
+    cy.get('#progressBar .progress-bar', { timeout: 30000 }).should('have.attr', 'aria-valuenow', '100')
+    //cy.get('#progressBar .progress-bar', { timeout: 30000 }).should('have.class', 'bg-success')
+
+    // Validando que progresso chegou ao 100%
+    cy.get('#progressBar').should('contain.text', '100%')
+
+    // cy.get('#progressBar .progress-bar').then(($bar) => {
+    //   cy.log(`Antes do reset: ${$bar.attr('aria-valuenow')}`)
+    // })
+
+    // // Aguarda a aplicação
+    // cy.wait(1000)
+
+    // // Executa o reset
+    // cy.get('#resetButton').click()
+
+    // // Captura o valor inicial
+    // cy.get('#progressBar .progress-bar').then(($bar) => {
+    //   cy.log(`Após reset: ${$bar.attr('aria-valuenow')}`)
+    // })
+
+    // // Observa o progresso após 500 ms
+    // cy.wait(500)
+
+    // cy.get('#progressBar .progress-bar').then(($bar) => {
+    //   cy.log(`Após 500ms: ${$bar.attr('aria-valuenow')}`)
+    // })
+
+    // // Observa o progresso após mais 500 ms
+    // cy.wait(500)
+
+    // cy.get('#progressBar .progress-bar').then(($bar) => {
+    //   cy.log(`Após 1000ms: ${$bar.attr('aria-valuenow')}`)
+    // })
+
+    cy.wait(70)
+
+    //Resetando o progresso da barra
+    cy.get('button[id="resetButton"]').click()
+
+    // Validando que progresso da barra foi resetado
+    cy.get('#progressBar .progress-bar').should('have.attr', 'aria-valuenow', '0')
+    cy.get('button[id="startStopButton"]').should('have.text','Start')
+
+  })
+
 })
