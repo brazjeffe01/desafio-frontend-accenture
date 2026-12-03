@@ -50,4 +50,40 @@ describe('Desafio: Fluxo básico de testes', () => {
 
   })
 
+  it.only('Alerts, Frame & Windows', () => {
+
+    cy.visit('https://demoqa.com/')
+
+    // Acessando a página de Alerts, Frame & Windows
+    cy.contains('div[class="card-body"]','Alerts, Frame & Windows').click()
+    cy.contains('div[class="element-group"] li','Browser Windows').click()
+    cy.url().should('include','/browser-windows')
+    cy.get('div[id="browserWindows"]').should('be.visible')
+    // ---
+
+    // Criando o Stub depois da navegação
+    cy.window().then((pop) => {
+      cy.stub(pop, 'open').as('novaJanela')
+    })
+
+    cy.get('button[id="windowButton"]').click()
+
+    // Cypress nativamente não da suporte para novas abas/janelas abertas, mas é possivel simular o comportamento
+
+    // Validando se ao clicar no botão, uma nova janela é aberta com suas devidas propriedades/parãmetros
+    cy.get('@novaJanela').should('have.been.calledWithMatch', '/sample', '_blank')
+    // ---
+
+    // Simulando comportamento de abertura de nova janela, validando seu conteúdo e fechando a página
+    cy.get('@novaJanela').then((stub) => {
+      const openedUrl = stub.firstCall.args[0]
+      cy.visit(`https://demoqa.com${openedUrl}`) // Melhorar essa lógica não esqueceeeee
+    })
+
+    cy.contains('This is a sample page').should('be.visible')
+    cy.go('back')
+    // ---
+
+  })
+
 })
