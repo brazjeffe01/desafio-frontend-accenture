@@ -8,7 +8,7 @@ describe('Desafio: Fluxo básico de testes', () => {
     // Acessando o formulário de cadastro
     cy.contains('div[class="card-body"]','Forms').click()
     cy.url().should('include','/forms')
-    cy.contains('div[class="element-group"] li','Practice Form').click()
+    cy.get('a[href="/automation-practice-form"]').should('be.visible').click()
     cy.url().should('include','/automation-practice-form')
     cy.get('form[id="userForm"]').should('be.visible')
     // ---
@@ -50,13 +50,13 @@ describe('Desafio: Fluxo básico de testes', () => {
 
   })
 
-  it.only('Alerts, Frame & Windows', () => {
+  it('Alerts, Frame & Windows', () => {
 
     cy.visit('https://demoqa.com/')
 
     // Acessando a página de Alerts, Frame & Windows
     cy.contains('div[class="card-body"]','Alerts, Frame & Windows').click()
-    cy.contains('div[class="element-group"] li','Browser Windows').click()
+    cy.get('a[href="/browser-windows"]').should('be.visible').click()
     cy.url().should('include','/browser-windows')
     cy.get('div[id="browserWindows"]').should('be.visible')
     // ---
@@ -84,6 +84,50 @@ describe('Desafio: Fluxo básico de testes', () => {
     cy.go('back')
     // ---
 
+  })
+
+  it('Elements', () => {
+
+    cy.viewport(1280, 720)
+
+    cy.visit('https://demoqa.com/')
+
+    // Acessando a página de Elements
+    cy.contains('div[class="card-body"]','Elements').click()
+
+    cy.get('a[href="/webtables"]').should('be.visible').click()
+
+    cy.url().should('include','/webtables')
+    cy.get('div[class="web-tables-wrapper"]').should('be.visible')
+    // ---
+
+    cy.get('button[id="addNewRecordButton"]').click()
+    cy.get('div[class="modal-dialog modal-lg"]').should('be.visible').and('contain','Registration Form')
+
+    // Preechendo campos do formulário
+    cy.get('input[id="firstName"]').type('Nome')
+    cy.get('input[id="lastName"]').type('Sobrenome')
+    cy.get('input[id="userEmail"]').type('teste@teste.com')
+    cy.get('input[id="age"]').type('20')
+    cy.get('input[id="salary"]').type('200')
+    cy.get('input[id="department"]').type('Departamento')
+    // ---
+
+    cy.get('button[type="submit"]').click()
+    cy.get('div[class="web-tables-wrapper"] tbody').should('contain','teste@teste.com')
+
+    // Editando registro no formulário
+    cy.contains('tbody tr','teste@teste.com').find('span[title="Edit"]').click()
+    cy.get('input[id="firstName"]').clear().type('Novo Nome')
+    cy.get('button[type="submit"]').click()
+    // ---
+
+    // Validando edição de registro
+    cy.get('tbody tr').should('be.visible').and('contain','Novo Nome')
+
+    // Removendo registro cirado no formulário
+    cy.contains('tbody tr','Novo Nome').find('span[title="Delete"]').click()
+    cy.contains('tbody tr','Novo Nome').should('not.exist')
   })
 
 })
