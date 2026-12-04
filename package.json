@@ -19,7 +19,11 @@
   },
   "homepage": "https://github.com/brazjeffe01/desafio-frontend-accenture#readme",
   "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^28.0.1",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.8",
     "cypress": "^16.5.0",
-    "cypress-real-dnd": "^0.1.4"
+    "cypress-real-dnd": "^0.1.4",
+    "cypress-real-events": "^1.15.1",
+    "esbuild": "^0.28.2"
   }
 }
