@@ -139,9 +139,9 @@ cd desafio-frontend-accenture
 ### 6.3. Instalar as dependências
 
 ```bash
-npm install
+npm ci
 ```
-
+O comando utiliza o arquivo package-lock.json para instalar as versões de dependências registradas no projeto, proporcionando maior previsibilidade na configuração do ambiente.
 
 ## 7. Execução dos testes
 
