@@ -41,7 +41,7 @@ Then('o progresso da barra deve atingir {int} por cento', (percentage) => {
 
 When('eu reseto a barra de progresso', () => {
 
-  // OBSERVAÇÃO: Não consegui encontrar um lógica para que a barra não inicie sozinha depois de clicar em resetar
+  // OBSERVAÇÃO: Não consegui encontrar um lógica para que a barra não inicie novamente sozinha depois de clicar em resetar
   // somente com cy.wait() explícito foi possível
 
   cy.wait(70)

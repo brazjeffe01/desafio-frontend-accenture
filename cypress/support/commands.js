@@ -1,29 +1,3 @@
-// ***********************************************
-// This example commands.js shows you how to
-// create various custom commands and overwrite
-// existing commands.
-//
-// For more comprehensive examples of custom
-// commands please read more here:
-// https://on.cypress.io/custom-commands
-// ***********************************************
-//
-//
-// -- This is a parent command --
-// Cypress.Commands.add('login', (email, password) => { ... })
-//
-//
-// -- This is a child command --
-// Cypress.Commands.add('drag', { prevSubject: 'element'}, (subject, options) => { ... })
-//
-//
-// -- This is a dual command --
-// Cypress.Commands.add('dismiss', { prevSubject: 'optional'}, (subject, options) => { ... })
-//
-//
-// -- This will overwrite an existing command --
-// Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
-
 Cypress.Commands.add('acessaPagina', (tipo, rota, seletor) => {
 
     cy.visit('https://demoqa.com/')
@@ -58,16 +32,12 @@ Cypress.Commands.add('preencheFormularioEstudante', (user) => {
 
     cy.get('div[class="react-datepicker"]').should('be.visible')
 
-    // Selecionando a data de nascimento
-
     cy.get('.react-datepicker__year-select')
       .select(user.birthDate.year)
 
     cy.get('.react-datepicker__month-select').select(user.birthDate.month)
 
     cy.contains('.react-datepicker__week', user.birthDate.day).click()
-
-    // Selecionando disciplinas
 
     user.subjects.forEach((subject) => {
 
@@ -77,19 +47,13 @@ Cypress.Commands.add('preencheFormularioEstudante', (user) => {
 
     })
 
-    // Selecionando hobbies
-
     user.hobbies.forEach((hobby) => {
       cy.contains('#hobbiesWrapper label', hobby).click()
     })
 
-    // Upload e endereço
-
     cy.get('input[id="uploadPicture"]').selectFile('cypress/fixtures/test.txt')
 
     cy.get('textarea[id="currentAddress"]').type(user.address)
-
-    // Selecionando Estado e Cidade
 
     cy.contains('div[id="stateCity-wrapper"]', 'Select State').click()
 

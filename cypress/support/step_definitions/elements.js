@@ -1,7 +1,5 @@
 import { Given, When, Then } from '@badeball/cypress-cucumber-preprocessor'
 
-// Scenario: Criando, atualizando e excluindo um registro com sucesso
-
 Given('que estou na página chamada Web Tables', () => {
 
   cy.viewport(1920, 1080)
@@ -76,11 +74,7 @@ Then('o registro excluído não deve ser mais exibido na tabela', () => {
 
 })
 
-// Scenario (bônus): Criando e excluindo registros dinamicamente
-
 When('eu crio 12 novos registros dinamicamente', (quantity) => {
-
-  // Lógica para criação de registros dinâmicos
 
   const executionId = Date.now()
   const users = Array.from({ length: quantity }, (_, index) => ({
@@ -173,8 +167,6 @@ Then('nenhum dos registros criados dinamicamente devem permanecer na tabela', ()
   cy.contains('tbody tr', 'kierra@example.com').should('be.visible')
 
 })
-
-// Scenario Outline (negativo): Tentando criar um registro com dados inválidos
 
 When('eu preencho o formulário com dados válidos', () => {
 
