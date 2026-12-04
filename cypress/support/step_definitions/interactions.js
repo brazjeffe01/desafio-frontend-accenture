@@ -25,16 +25,16 @@ When('eu movo o primeiro item para a última posição', () => {
 Then('o primeiro item deve ser movido para o final da lista', () => {
 
   // Bug Windows
-  cy.get('.vertical-list-container .list-group-item')
-    .then(($items) => {
+  // cy.get('.vertical-list-container .list-group-item')
+  //   .then(($items) => {
 
-      const order = [...$items].map(item => item.innerText.trim())
+  //     const order = [...$items].map(item => item.innerText.trim())
 
-      cy.log(`Actual order: ${order.join(' → ')}`)
+  //     cy.log(`Actual order: ${order.join(' → ')}`)
 
-      console.log('Actual order:', order)
+  //     console.log('Actual order:', order)
 
-    })
+  //   })
   // ---
 
   cy.get('.vertical-list-container .list-group-item')
@@ -42,7 +42,7 @@ Then('o primeiro item deve ser movido para o final da lista', () => {
 
       const order = [...$items].map(item => item.innerText.trim())
 
-      expect(order).to.deep.equal(['Two','Three','Four','Five','Six','One'])
+      expect(order, `Actual order: ${order.join(' → ')}`).to.deep.equal(['Two','Three','Four','Five','Six','One'])
 
     })
 
