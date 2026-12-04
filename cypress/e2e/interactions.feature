@@ -1,5 +1,6 @@
 Feature: Sortable
 
+  @dragAndDrop
   Scenario: Reordenando itens e retornando lista para ordem original
     Given que eu estou na página Sortable
     When eu movo o primeiro item para a última posição

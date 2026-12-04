@@ -1,4 +1,10 @@
-import { Given, When, Then } from '@badeball/cypress-cucumber-preprocessor'
+import { Given, When, Then, Before } from '@badeball/cypress-cucumber-preprocessor'
+
+Before({ tags: '@dragAndDrop' }, () => {
+
+  cy.realDragInit()
+
+})
 
 Given('que eu estou na página Sortable', () => {
 
@@ -17,6 +23,19 @@ When('eu movo o primeiro item para a última posição', () => {
 })
 
 Then('o primeiro item deve ser movido para o final da lista', () => {
+
+  // Bug Windows
+  cy.get('.vertical-list-container .list-group-item')
+    .then(($items) => {
+
+      const order = [...$items].map(item => item.innerText.trim())
+
+      cy.log(`Actual order: ${order.join(' → ')}`)
+
+      console.log('Actual order:', order)
+
+    })
+  // ---
 
   cy.get('.vertical-list-container .list-group-item')
     .should(($items) => {
