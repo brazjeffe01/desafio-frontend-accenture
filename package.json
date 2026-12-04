@@ -1,17 +1,21 @@
 {
-  "name": "frontend",
+  "name": "desafio-frontend-accenture",
   "version": "1.0.0",
-  "description": "",
+  "description": "Desafio realizado como parte do processo seletivo para a Accenture, focando em testes automatizados de sistema.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "npm run test:e2e",
+    "test:e2e": "cypress run --browser chrome",
+    "test:e2e:open": "cypress open --e2e --browser chrome",
+    "test:e2e:negative": "cypress run --browser chrome --expose tags=@negative",
+    "test:e2e:bonus": "cypress run --browser chrome --expose tags=@bonus"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/brazjeffe01/desafio-frontend-accenture.git"
   },
   "keywords": [],
-  "author": "",
+  "author": "Jefferson Braz",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
