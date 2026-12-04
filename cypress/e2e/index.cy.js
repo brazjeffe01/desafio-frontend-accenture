@@ -7,44 +7,48 @@ describe('Desafio: Fluxo básico de testes', () => {
   })
 
   it('Forms', () => {
+
     cy.visit('https://demoqa.com/')
 
     // Acessando o formulário de cadastro
-    cy.contains('div[class="card-body"]','Forms').click()
-    cy.url().should('include','/forms')
-    cy.get('a[href="/automation-practice-form"]').should('be.visible').click()
-    cy.url().should('include','/automation-practice-form')
-    cy.get('form[id="userForm"]').should('be.visible')
-    // ---
+    cy.navigateToPage('Forms','/automation-practice-form','form[id="userForm"]')
 
-    // Preenchendo campos do formulários (Custom Commands depois)
-    cy.get('input[id="firstName"]').type('Teste Automação Primeiro Nome')
-    cy.get('input[id="lastName"]').type('Teste Automação Último Nome')
-    cy.get('input[id="userEmail"]').type('teste@teste.com')
-    cy.contains('div[id="genterWrapper"] label','Male').click()
-    cy.get('input[id="userNumber"]').type('123456789')
-    cy.get('input[id="dateOfBirthInput"]').click()
-    cy.get('div[class="react-datepicker"]').should('be.visible')
+    // Preenchendo campos do formulários
 
-    // --- Selecionando a data no calendário
-    cy.get('select[class="react-datepicker__year-select"]').select('2000')
-    cy.get('select[class="react-datepicker__month-select"]').select('April')
-    cy.contains('div[class="react-datepicker__week"]','5').click()
-    // --- ---
+    cy.fixture('forms.json').then((user) => {
 
-    cy.get('input[id="subjectsInput"]').type('Computer')
-    cy.get('div[class="subjects-auto-complete__menu css-1nmdiq5-menu"').should('be.visible').and('contain','Computer Science').click()
-    cy.contains('div[id="hobbiesWrapper"] label','Sports').click()
-    cy.contains('div[id="hobbiesWrapper"] label','Reading').click()
-    cy.get('input[id="uploadPicture"]').selectFile('cypress/fixtures/test.txt')
-    cy.get('textarea[id="currentAddress"]').type('Testando TextArea com conteudo qualquer depois mudar para fixtures')
+      cy.get('input[id="firstName"]').type(user.firstName)
+      cy.get('input[id="lastName"]').type(user.lastName)
+      cy.get('input[id="userEmail"]').type(user.email)
+      cy.contains('div[id="genterWrapper"] label', user.gender).click()
+      cy.get('input[id="userNumber"]').type(user.mobile)
+      cy.get('input[id="dateOfBirthInput"]').click()
+      cy.get('div[class="react-datepicker"]').should('be.visible')
 
-    // --- Lógica para selecionar Estado e Cidade
-    cy.contains('div[id="stateCity-wrapper"]','Select State').click()
-    cy.get('div[id="react-select-3-listbox"]').should('be.visible').and('contain','Haryana').click()
-    cy.contains('div[id="react-select-4-placeholder"]','Select City').click({ force: true })
-    cy.get('div[id="react-select-4-listbox"').should('be.visible').and('contain','Panipat').click()
-    // --- ---
+      // --- Selecionando a data no calendário
+      cy.get('select[class="react-datepicker__year-select"]').select(user.birthDate.year)
+      cy.get('select[class="react-datepicker__month-select"]').select(user.birthDate.month)
+      cy.contains('div[class="react-datepicker__week"]', user.birthDate.day).click()
+      // --- ---
+
+      cy.get('input[id="subjectsInput"]').type(user.subjects)
+      cy.get('div[class="subjects-auto-complete__menu css-1nmdiq5-menu"').should('be.visible').and('contain',user.subjects).click()
+
+      user.hobbies.forEach((hobby) => {
+        cy.contains('#hobbiesWrapper label', hobby).click()
+      })
+
+      cy.get('input[id="uploadPicture"]').selectFile('cypress/fixtures/test.txt')
+      cy.get('textarea[id="currentAddress"]').type(user.address)
+
+      // --- Lógica para selecionar Estado e Cidade
+      cy.contains('div[id="stateCity-wrapper"]','Select State').click()
+      cy.get('div[id="react-select-3-listbox"]').should('be.visible').and('contain', user.state).click()
+      cy.contains('div[id="react-select-4-placeholder"]','Select City').click({ force: true })
+      cy.get('div[id="react-select-4-listbox"').should('be.visible').and('contain', user.city).click()
+      // --- ---
+
+    })
 
     cy.get('button[type="submit"]').click()
     cy.get('div[class="modal-dialog modal-lg"]').should('be.visible').and('contain','Thanks for submitting the form')
@@ -59,11 +63,8 @@ describe('Desafio: Fluxo básico de testes', () => {
     cy.visit('https://demoqa.com/')
 
     // Acessando a página de Alerts, Frame & Windows
-    cy.contains('div[class="card-body"]','Alerts, Frame & Windows').click()
-    cy.get('a[href="/browser-windows"]').should('be.visible').click()
-    cy.url().should('include','/browser-windows')
-    cy.get('div[id="browserWindows"]').should('be.visible')
-    // ---
+    cy.navigateToPage('Alerts, Frame & Windows','/browser-windows','div[id="browserWindows"]')
+
 
     // Criando o Stub depois da navegação
     cy.window().then((pop) => {
@@ -97,41 +98,39 @@ describe('Desafio: Fluxo básico de testes', () => {
     cy.visit('https://demoqa.com/')
 
     // Acessando a página de Elements
-    cy.contains('div[class="card-body"]','Elements').click()
-
-    cy.get('a[href="/webtables"]').should('be.visible').click()
-
-    cy.url().should('include','/webtables')
-    cy.get('div[class="web-tables-wrapper"]').should('be.visible')
-    // ---
+    cy.navigateToPage('Elements','/webtables','div[class="web-tables-wrapper"]')
 
     cy.get('button[id="addNewRecordButton"]').click()
     cy.get('div[class="modal-dialog modal-lg"]').should('be.visible').and('contain','Registration Form')
 
+    cy.fixture('elements.json').then((userData) => {
+
     // Preechendo campos do formulário
-    cy.get('input[id="firstName"]').type('Nome')
-    cy.get('input[id="lastName"]').type('Sobrenome')
-    cy.get('input[id="userEmail"]').type('teste@teste.com')
-    cy.get('input[id="age"]').type('20')
-    cy.get('input[id="salary"]').type('200')
-    cy.get('input[id="department"]').type('Departamento')
+    cy.get('input[id="firstName"]').type(userData.user.firstName)
+    cy.get('input[id="lastName"]').type(userData.user.lastName)
+    cy.get('input[id="userEmail"]').type(userData.user.email)
+    cy.get('input[id="age"]').type(userData.user.age)
+    cy.get('input[id="salary"]').type(userData.user.salary)
+    cy.get('input[id="department"]').type(userData.user.department)
     // ---
 
     cy.get('button[type="submit"]').click()
-    cy.get('div[class="web-tables-wrapper"] tbody').should('contain','teste@teste.com')
+    cy.get('div[class="web-tables-wrapper"] tbody').should('contain', userData.user.email)
 
     // Editando registro no formulário
-    cy.contains('tbody tr','teste@teste.com').find('span[title="Edit"]').click()
-    cy.get('input[id="firstName"]').clear().type('Novo Nome')
+    cy.contains('tbody tr', userData.user.email).find('span[title="Edit"]').click()
+    cy.get('input[id="firstName"]').clear().type(userData.updatedUser.firstName)
     cy.get('button[type="submit"]').click()
     // ---
 
     // Validando edição de registro
-    cy.get('tbody tr').should('be.visible').and('contain','Novo Nome')
+    cy.get('tbody tr').should('be.visible').and('contain', userData.updatedUser.firstName)
 
     // Removendo registro cirado no formulário
-    cy.contains('tbody tr','Novo Nome').find('span[title="Delete"]').click()
-    cy.contains('tbody tr','Novo Nome').should('not.exist')
+    cy.contains('tbody tr', userData.updatedUser.firstName).find('span[title="Delete"]').click()
+    cy.contains('tbody tr', userData.updatedUser.firstName).should('not.exist')
+
+    })
   })
 
   it('Widgets', () => {
@@ -141,11 +140,7 @@ describe('Desafio: Fluxo básico de testes', () => {
     cy.visit('https://demoqa.com/')
 
     // Acessando a página de Widgets
-    cy.contains('div[class="card-body"]','Widgets').click()
-    cy.get('a[href="/progress-bar"]').should('be.visible').click()
-    cy.url().should('include','/progress-bar')
-    cy.get('div[id="progressBarContainer"]').should('be.visible')
-    // ---
+    cy.navigateToPage('Widgets','/progress-bar','div[id="progressBarContainer"]')
 
     // Aguarda atingir 25%
     cy.get('#startStopButton').click()
@@ -208,8 +203,8 @@ describe('Desafio: Fluxo básico de testes', () => {
 
     cy.visit('https://demoqa.com/')
 
-    cy.contains('div[class="card-body"]', 'Interactions').click()
-    cy.get('a[href="/sortable"]').should('be.visible').click()
+    // Acessando a página de Elements
+    cy.navigateToPage('Interactions','/sortable','div[id="sortableContainer"]')
 
     cy.realDragRewarm()
 

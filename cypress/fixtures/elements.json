@@ -1,0 +1,13 @@
+{
+  "user": {
+    "firstName": "Nome",
+    "lastName": "Sobrenome",
+    "email": "teste@teste.com",
+    "age": "20",
+    "salary": "200",
+    "department": "Departamento"
+  },
+  "updatedUser": {
+    "firstName": "Novo Nome"
+  }
+}

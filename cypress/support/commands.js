@@ -23,3 +23,13 @@
 //
 // -- This will overwrite an existing command --
 // Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
+
+Cypress.Commands.add('navigateToPage', (category, route, pageSelector) => {
+
+    cy.visit('https://demoqa.com/')
+    cy.contains('.card-body', category).click()
+    cy.get(`a[href="${route}"]`).should('be.visible').click()
+    cy.url().should('include', route)
+    cy.get(pageSelector).should('be.visible')
+
+})

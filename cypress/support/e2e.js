@@ -16,4 +16,3 @@
 // Import commands.js using ES2015 syntax:
 import './commands'
 import 'cypress-real-dnd/commands'
-//import '@4tw/cypress-drag-drop'
