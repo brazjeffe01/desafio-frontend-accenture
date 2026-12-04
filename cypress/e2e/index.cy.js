@@ -2,6 +2,10 @@
 
 describe('Desafio: Fluxo básico de testes', () => {
 
+  before(() => {
+    cy.realDragInit()
+  })
+
   it('Forms', () => {
     cy.visit('https://demoqa.com/')
 
@@ -130,9 +134,9 @@ describe('Desafio: Fluxo básico de testes', () => {
     cy.contains('tbody tr','Novo Nome').should('not.exist')
   })
 
-  it.only('Widgets', () => {
+  it('Widgets', () => {
 
-    cy.viewport(1920, 1080)
+    cy.viewport(1280, 720)
 
     cy.visit('https://demoqa.com/')
 
@@ -197,6 +201,48 @@ describe('Desafio: Fluxo básico de testes', () => {
     cy.get('#progressBar .progress-bar').should('have.attr', 'aria-valuenow', '0')
     cy.get('button[id="startStopButton"]').should('have.text','Start')
 
+  })
+
+  it('Interactions', () => {
+    cy.viewport(1280, 720)
+
+    cy.visit('https://demoqa.com/')
+
+    cy.contains('div[class="card-body"]', 'Interactions').click()
+    cy.get('a[href="/sortable"]').should('be.visible').click()
+
+    cy.realDragRewarm()
+
+    cy.get('.vertical-list-container .list-group-item')
+      .first()
+      .scrollIntoView()
+      .should('be.visible')
+
+    cy.realDragAndDrop(
+      '.vertical-list-container .list-group-item:first-child',
+      '.vertical-list-container .list-group-item:last-child'
+    )
+
+    cy.realDragAndDrop(
+      '.vertical-list-container .list-group-item:last-child',
+      '.vertical-list-container .list-group-item:first-child'
+    )
+
+    cy.get('.vertical-list-container .list-group-item')
+    .then(($items) => {
+      const order = [...$items].map(item => item.innerText.trim())
+
+      cy.log(order.join(' → '))
+
+      expect(order).to.deep.equal([
+        'One',
+        'Two',
+        'Three',
+        'Four',
+        'Five',
+        'Six'
+      ])
+    })
   })
 
 })
