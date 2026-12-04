@@ -3,13 +3,13 @@
   "lastName": "Teste Automação Último Nome",
   "email": "teste@teste.com",
   "gender": "Male",
-  "mobile": "123456789",
+  "mobile": "1234567890",
   "birthDate": {
     "year": "2000",
     "month": "April",
     "day": "5"
   },
-  "subjects": "Computer Science",
+  "subjects": ["Computer Science"],
   "hobbies": ["Sports", "Reading"],
   "address": "Testando TextArea com conteudo qualquer",
   "state": "Haryana",
