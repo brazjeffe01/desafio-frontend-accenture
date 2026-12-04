@@ -6,9 +6,13 @@ describe('Desafio: Fluxo básico de testes', () => {
     cy.realDragInit()
   })
 
-  it('Forms', () => {
+  beforeEach(() => {
 
-    cy.visit('https://demoqa.com/')
+    cy.visit('/')
+
+  })
+
+  it('Forms', () => {
 
     // Acessando o formulário de cadastro
     cy.navigateToPage('Forms','/automation-practice-form','form[id="userForm"]')
@@ -60,8 +64,6 @@ describe('Desafio: Fluxo básico de testes', () => {
 
   it('Alerts, Frame & Windows', () => {
 
-    cy.visit('https://demoqa.com/')
-
     // Acessando a página de Alerts, Frame & Windows
     cy.navigateToPage('Alerts, Frame & Windows','/browser-windows','div[id="browserWindows"]')
 
@@ -92,10 +94,6 @@ describe('Desafio: Fluxo básico de testes', () => {
   })
 
   it('Elements', () => {
-
-    cy.viewport(1280, 720)
-
-    cy.visit('https://demoqa.com/')
 
     // Acessando a página de Elements
     cy.navigateToPage('Elements','/webtables','div[class="web-tables-wrapper"]')
@@ -134,10 +132,6 @@ describe('Desafio: Fluxo básico de testes', () => {
   })
 
   it('Widgets', () => {
-
-    cy.viewport(1280, 720)
-
-    cy.visit('https://demoqa.com/')
 
     // Acessando a página de Widgets
     cy.navigateToPage('Widgets','/progress-bar','div[id="progressBarContainer"]')
@@ -199,9 +193,6 @@ describe('Desafio: Fluxo básico de testes', () => {
   })
 
   it('Interactions', () => {
-    cy.viewport(1280, 720)
-
-    cy.visit('https://demoqa.com/')
 
     // Acessando a página de Elements
     cy.navigateToPage('Interactions','/sortable','div[id="sortableContainer"]')
