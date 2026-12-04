@@ -177,6 +177,20 @@ npm run test:e2e:open
 
 **Importante:** recomenda-se a execução em modo headless utilizando o Google Chrome, especialmente para o cenário de Drag and Drop, devido a uma limitação identificada durante as execuções em modo interativo.
 
+### Execução no Windows
+
+Durante a validação do projeto em diferentes sistemas operacionais, foi identificada uma limitação na execução do cenário de Drag and Drop no Windows.
+
+Para executar a suíte sem esse cenário, utilize:
+
+```bash
+npm run test:e2e:windows
+```
+
+A execução completa dos 11 cenários foi validada em ambiente Linux (Bazzite), utilizando o Google Chrome em modo headless.
+
+Para mais detalhes sobre essa limitação, consulte a documentação de [Comportamentos e informações adicionais](./docs/comportamentos-adicionais.md).
+
 ### Executar utilizando um caminho específico do navegador
 
 Caso o Google Chrome não seja identificado automaticamente pelo Cypress, é possível informar diretamente o caminho do executável:

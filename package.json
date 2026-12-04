@@ -8,7 +8,8 @@
     "test:e2e": "cypress run --browser chrome",
     "test:e2e:open": "cypress open --e2e --browser chrome",
     "test:e2e:negative": "cypress run --browser chrome --expose tags=@negative",
-    "test:e2e:bonus": "cypress run --browser chrome --expose tags=@bonus"
+    "test:e2e:bonus": "cypress run --browser chrome --expose tags=@bonus",
+    "test:e2e:windows": "cypress run --browser chrome --expose \"tags=not @dragAndDrop\""
   },
   "repository": {
     "type": "git",

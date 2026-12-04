@@ -126,4 +126,27 @@ Como solução, foi utilizado o plugin `cypress-real-events`, permitindo a execu
 
 Após a implementação, o cenário passou a reproduzir corretamente a rejeição do formulário com telefone inválido.
 
+## 9. Limitação de portabilidade do cenário Drag and Drop
+
+Durante a validação do projeto em uma máquina Windows, foi identificado que o cenário de ordenação da lista não apresentava o mesmo comportamento observado no ambiente Linux.
+
+Embora os comandos de movimentação fossem executados sem erros, os elementos permaneciam em suas posições originais, ocasionando falha nas validações de ordenação.
+
+Durante a investigação, foram realizadas as seguintes tentativas:
+
+- Atualização da versão do Node.js.
+- Comparação das versões das dependências entre os ambientes.
+- Versionamento do `package-lock.json`.
+- Reinstalação das dependências utilizando `npm ci`.
+- Verificação da instalação do Cypress.
+- Inicialização antecipada da conexão CDP.
+- Utilização de eventos nativos de mouse através do `cypress-real-events`.
+- Execução nos modos headed e headless.
+
+Apesar dessas tentativas, não foi possível solucionar o comportamento no Windows.
+
+Dessa forma, optou-se por preservar a implementação validada no Linux e disponibilizar um comando alternativo para execução dos demais cenários no Windows.
+
+A causa técnica exata não foi confirmada. Essa limitação não representa uma incompatibilidade comprovada do plugin com todos os ambientes Windows, mas um comportamento observado no ambiente utilizado para validação do projeto.
+
 [Voltar ao README principal](../README.md)
